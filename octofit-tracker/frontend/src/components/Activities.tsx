@@ -1,10 +1,11 @@
 import { useApiData } from '../api/useApiData.js';
+import { getJson } from '../api/client.js';
 
 type Activity = { type: string; minutes: number; points: number };
 type ActivityResponse = { activities: Activity[] };
 
 export default function Activities() {
-  const { data, loading, error } = useApiData<ActivityResponse>('/api/activities');
+  const { data, loading, error } = useApiData<ActivityResponse>('/api/activities', getJson<ActivityResponse>);
   return <section><h2>Activities</h2><p>Track student activity minutes and points.</p>
     {loading && <p role="status">Loading activities...</p>}
     {error && <p role="alert">Unable to load activities: {error}</p>}
