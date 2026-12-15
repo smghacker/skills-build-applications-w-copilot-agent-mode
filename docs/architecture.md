@@ -38,6 +38,14 @@ Record your plan here before editing code.
 - Leaderboard approach: Sum activity points per team, include teams with no activity at zero points, and assign ranks after sorting descending.
 - Workout suggestions approach: Match a user by email, prefer a workout matching the fitness goal, fall back to recent activity focus, and explain the recommendation.
 
+### Smallest safe implementation order
+
+1. Define and validate the Mongoose models, then seed stable demo data idempotently; verify the data contract tests.
+2. Implement activity and team service validation and persistence; verify their API contracts.
+3. Implement leaderboard aggregation and workout recommendations; verify both API contracts.
+4. Implement the frontend views using the shared API client and accessible request states; verify the frontend contract tests.
+5. Run both builds and the backend and frontend contract suites to verify the integrated application.
+
 ## Test plan
 
 Record the commands you run and what each failure means.
