@@ -50,7 +50,8 @@ Implementation decisions for the current exercise:
 
 Record the commands you run and what each failure means.
 
-- Backend contract command: `npm test --prefix octofit-tracker/backend` (schema requirements, repeatable seeding, API validation, persistence, ranking, and personalized suggestions)
+- Data-tier command: `npm run test:data --prefix octofit-tracker/backend` (schema requirements and repeatable seeding)
+- API command: `npm run test:api --prefix octofit-tracker/backend` (validation, persistence, ranking, and personalized suggestions)
 - Frontend command: `npm test --prefix octofit-tracker/frontend` (API rendering and accessible loading, empty, and error states)
 - Backend build command: `npm run build --prefix octofit-tracker/backend` (TypeScript correctness)
 - Frontend build command: `npm run build --prefix octofit-tracker/frontend` (TypeScript and production bundle)
