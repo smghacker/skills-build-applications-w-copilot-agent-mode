@@ -1,4 +1,16 @@
-import { CapabilityCard } from './CapabilityCard.js';
+import { useApiData } from '../api/useApiData.js';
+
+type LeaderboardEntry = { teamName: string; totalPoints: number; rank: number };
+type LeaderboardResponse = { leaderboard: LeaderboardEntry[] };
+
 export default function Leaderboard() {
-  return <CapabilityCard title="Leaderboard" description="Compare team point totals." />;
+  const { data, loading, error } = useApiData<LeaderboardResponse>('/api/leaderboard');
+  return <section><h2>Leaderboard</h2><p>Compare team point totals.</p>
+    {loading && <p role="status">Loading leaderboard...</p>}
+    {error && <p role="alert">Unable to load leaderboard: {error}</p>}
+    {!loading && !error && data?.leaderboard.length === 0 && <p>No leaderboard scores yet.</p>}
+    {!loading && !error && data && data.leaderboard.length > 0 && <ol>
+      {data.leaderboard.map((entry) => <li key={entry.teamName}>{entry.teamName}: {entry.totalPoints} points</li>)}
+    </ol>}
+  </section>;
 }
