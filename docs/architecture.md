@@ -28,7 +28,7 @@ OctoFit Tracker is a three-tier application for a school fitness program. The st
 
 ## Implementation decisions
 
-Record your plan here before editing code.
+Implementation decisions for the current exercise:
 
 - Presentation tier decision: Keep route-specific rendering in React components and use the shared API client; expose accessible loading, empty, and error states.
 - Logic tier decision: Keep input validation and capability behavior in explicit service functions; return deliberate 4xx responses for invalid or unknown resources.
@@ -55,4 +55,4 @@ Record the commands you run and what each failure means.
 - Backend build command: `npm run build --prefix octofit-tracker/backend` (TypeScript correctness)
 - Frontend build command: `npm run build --prefix octofit-tracker/frontend` (TypeScript and production bundle)
 
-Validation result: backend contracts passed (9 tests), frontend contracts passed (15 tests), and both builds passed.
+Latest recorded validation: no failures; backend contracts passed (9 tests), frontend contracts passed (15 tests), and both builds passed.
